@@ -50,3 +50,9 @@ Le pratiche si salvano nel browser (e, nella versione pubblicata su claude.ai, n
 ---
 
 Sandalia Srls – Via Libio 77, 07046 Porto Torres (SS) – C.F. e P.IVA 02973580901 – info@sandaliasrls.it
+
+## Esportazione documenti
+
+- **Word (.docx)**: formato standard (stili, intestazione Studio, numerazione pagine per documento) oppure **uso bollo** (Courier grassetto, 25 righe rigate per facciata, margini del modello dello Studio) per atto costitutivo, statuto, verbale e domanda di ammissione.
+- **PDF impaginato**: ogni documento è suddiviso in pagine A4 con piè di pagina "Pagina X di Y", senza righe o tabelle spezzate; il fascicolo completo include i modelli ufficiali AA5/6, AA7/10 e 69 compilati.
+- **Ricevuta di acquisto dei contrassegni**: dati dell'ente e dell'incaricato precompilati, spazi per la rivendita, quantità, importo in cifre e in lettere, codici identificativi e quietanza.
