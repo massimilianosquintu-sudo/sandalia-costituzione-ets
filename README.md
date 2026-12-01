@@ -39,6 +39,10 @@ Quando l'Agenzia pubblica una nuova versione di un modello occorre sostituire il
 
 D.Lgs. 117/2017 (CTS) · D.Lgs. 112/2017 · D.Lgs. 36/2021 e 39/2021 · L. 3818/1886 · L. 104/2024 · D.L. 84/2025 · D.Lgs. 186/2025 · D.M. 106/2020 come modificato dal D.M. 2/2026 · D.M. 18/02/2026 · Circolari AdE 1/E e 7/E del 2026 · Risoluzione AdE 9/E/2020 (codici tributo atti privati).
 
+## Codice fiscale
+
+Inserendo il codice fiscale di un fondatore, l'app verifica il carattere di controllo (anche in caso di omocodia) e compila data di nascita, sesso e luogo di nascita, con il comune valido alla data di nascita (archivio storico dei comuni ANPR) o lo Stato estero (tabella dei codici dell'Agenzia delle Entrate, provincia «EE»). I dati passano automaticamente in atto, statuto e moduli ufficiali.
+
 ## Archivio pratiche
 
 Le pratiche si salvano nel browser (e, nella versione pubblicata su claude.ai, nell'archivio personale). Usare **Archivio pratiche → Esporta JSON** per il backup e **Importa JSON** per il ripristino.
