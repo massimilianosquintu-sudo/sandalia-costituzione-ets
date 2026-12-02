@@ -666,8 +666,9 @@ function render69(s){const e=s.ente;const lr=legRap(s)||socioVuoto();const [cog,
  h+=quadro('INTESTAZIONE','<tr><td colspan="3"><span class="ml">All\'Ufficio di</span><span class="mv">'+esc(s.ade.ufficio||'')+'</span></td>'+cell('Numero di repertorio','—',3)+cell('Data di stipula',dataIt(e.dataAtto),3)+cell('Data fine proroga','—',3)+'</tr>');
  h+=quadro('QUADRO A — DATI GENERALI','<tr><td colspan="12"><span class="ml">Tipologia dell\'atto</span><span class="mv">'+esc(tipologia)+'</span></td></tr><tr><td colspan="12">Adempimento: '+opt(1,'Reg')+opt(0,'Pro')+opt(0,'Ces')+opt(0,'Ris')+' Uso abitativo: '+box(0)+'</td></tr>');
  const righe=[{cf:s.ade.cfEnte||'',n:denominazione(s),c:e.comune,p:e.prov,d:'',x:''}];
- if(s.ade.inclSoci!==false)s.soci.forEach(x=>{if(x.tipo==='pf'){const [l,pp]=luogoNascita(x);righe.push({cf:(x.cf||'').toUpperCase(),n:(x.cognome||'')+' '+(x.nome||''),c:l,p:pp,d:dataIt(x.data),x:x.sesso})}else righe.push({cf:x.cfEnte,n:x.den,c:x.sede,p:'',d:'',x:''})});
+ if(legRap(s)){const x=legRap(s);const [l,pp]=luogoNascita(x);righe.push({cf:(x.cf||'').toUpperCase(),n:(x.cognome||'')+' '+(x.nome||''),c:l,p:pp,d:dataIt(x.data),x:x.sesso})}
  h+='<table class="mod"><tr><th colspan="7">QUADRO B — SOGGETTI DESTINATARI DEGLI EFFETTI GIURIDICI DELL\'ATTO</th></tr><tr class="mcol"><td>N.</td><td>Codice fiscale</td><td>Cognome e nome / Denominazione</td><td>Comune (o Stato estero) di nascita / sede</td><td>Prov.</td><td>Data di nascita</td><td>Sesso</td></tr>'+righe.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.cf)+'</td><td>'+esc(r.n)+'</td><td>'+esc(r.c)+'</td><td>'+esc(r.p)+'</td><td>'+esc(r.d)+'</td><td>'+esc(r.x)+'</td></tr>').join('')+'</table>';
+ h+=quadro('DELEGA','<tr><td colspan="12">Il sottoscritto, in qualità di Presidente e legale rappresentante, delega alla presentazione del presente modello:</td></tr><tr>'+cell('Codice fiscale del delegante',(lr.cf||'').toUpperCase(),6)+'<td colspan="6" style="height:40px"><span class="ml">Firma</span></td></tr><tr>'+cell('Cognome del delegato',DELEGATO.cog,4)+cell('Nome',DELEGATO.nome,4)+cell('Codice fiscale',DELEGATO.cf,4)+'</tr>');
  h+=quadro('QUADRO C — DATI DESCRITTIVI DELL\'ATTO','<tr><td colspan="12">Riservato ai notai e agli altri pubblici ufficiali: non compilare per la scrittura privata non autenticata.</td></tr>');
  h+=quadro('QUADRI D, E, F — IMMOBILI','<tr><td colspan="12">Non compilati: l\'atto non riguarda immobili.</td></tr>');
  h+=quadro('RICHIEDENTE LA REGISTRAZIONE','<tr>'+cell('Codice fiscale',(lr.cf||'').toUpperCase())+cell('Cognome',cog)+cell('Nome',nom)+'</tr><tr><td colspan="8"><span class="ml">In qualità di</span><span class="mv">Presidente e legale rappresentante di '+esc(denominazione(s))+'</span></td>'+cell('Luogo e data',(e.luogoAtto||e.comune)+', ___/___/______',4)+'</tr><tr><td colspan="12" style="height:54px"><span class="ml">Firma del richiedente (su ogni foglio compilato)</span></td></tr>');
@@ -738,7 +739,7 @@ async function pdf69(s){const L=await loadPdfLib();const src=await L.PDFDocument
  const e=s.ente;const lr=legRap(s)||socioVuoto();
  const sogg=[];const [ev,ec]=civico(e.indirizzo);
  sogg.push({cf:U(s.ade.cfEnte),cog:U(denominazione(s)),nome:'',cn:'',pn:'',dn:'',sx:'',cap:(e.cap?e.cap+' ':'')+U(e.comune),pr:U(e.prov),via:U(ev),civ:U(ec)});
- if(s.ade.inclSoci!==false)s.soci.forEach(x=>{if(x.tipo==='pf'){const [l,pp]=luogoNascita(x);const [rv,rc]=civico(x.residenza);sogg.push({cf:U(x.cf),cog:U(x.cognome),nome:U(x.nome),cn:U(l),pn:U(pp),dn:ddmmyyyy(x.data),sx:U(x.sesso),cap:((x.resCap||'')+' '+U(x.resComune||'')).trim(),pr:U(x.resProv),via:U(rv),civ:U(rc)})}else{const [rv,rc]=civico(x.sede);sogg.push({cf:U(x.cfEnte),cog:U(x.den),nome:'',cn:'',pn:'',dn:'',sx:'',cap:'',pr:'',via:U(rv),civ:U(rc)})}});
+ [legRap(s)].filter(Boolean).forEach(x=>{if(x.tipo!=='pg'){const [l,pp]=luogoNascita(x);const [rv,rc]=civico(x.residenza);sogg.push({cf:U(x.cf),cog:U(x.cognome),nome:U(x.nome),cn:U(l),pn:U(pp),dn:ddmmyyyy(x.data),sx:U(x.sesso),cap:((x.resCap||'')+' '+U(x.resComune||'')).trim(),pr:U(x.resProv),via:U(rv),civ:U(rc)})}else{const [rv,rc]=civico(x.sede);sogg.push({cf:U(x.cfEnte),cog:U(x.den),nome:'',cn:'',pn:'',dn:'',sx:'',cap:'',pr:'',via:U(rv),civ:U(rc)})}});
  const fogli=[];for(let i=0;i<sogg.length;i+=6)fogli.push(sogg.slice(i,i+6));
  const tip=U('Scrittura privata non autenticata - atto costitutivo e statuto di '+(TIPI[s.tipo].lungo||'')+(isSport(s)&&isETS(s)?' - '+codiceTipoSport(s):''));
  const tot=fogli.length;
@@ -751,7 +752,11 @@ async function pdf69(s){const L=await loadPdfLib();const src=await L.PDFDocument
    w.txt(r.nome,34,t0+44.5,9,196);w.txt(r.cn,236,t0+44.5,8.5,145);w.txt(r.pn,399.5,t0+44.5,8.5,11);w.comb(r.dn,411.8,14.4,t0+44.5,8);w.txt(r.sx,550,t0+44.5,9);
    w.txt(r.cap,34,t0+68.5,8.5,236);w.comb(r.pr,274.9,14,t0+68.5,2);w.txt(r.via,308,t0+68.5,8.5,230);w.txt(r.civ,545,t0+68.5,8.5,14)})}
  const rest=await doc.copyPages(src,[1,2]);rest.forEach(pg=>{doc.addPage(pg);const w=mkW(pg,font,fontB);w.comb(U(lr.cf),130.8,14.4,47,16);w.comb(ddmmyyyy(e.dataAtto),361.5,14.37,47,8);w.txt(tip,33,59.5,8,425);w.txt('1',503,54.5,7.5);w.txt('1',530,54.5,7.5)});
+ /* delega alla presentazione (pag. 3): delegante il legale rappresentante, delegato lo Studio */
+ const w3=mkW(rest[1],font,fontB);w3.comb(U(lr.cf),30.3,14.4,130,16);
+ w3.txt(DELEGATO.cog,35,346,9.5,150);w3.txt(DELEGATO.nome,194,346,9.5,140);w3.comb(DELEGATO.cf,338.9,14.4,346,16);
  return doc.save()}
+const DELEGATO={cog:'SQUINTU',nome:'MASSIMILIANO',cf:'SQNMSM65L27I452Y'};
 
 async function scaricaUfficiale(k){const s=cur;const btn=document.querySelector('[data-uff="'+k+'"]');const old=btn?btn.textContent:'';try{if(btn){btn.disabled=true;btn.textContent='Compilazione in corso…'}
  const bytes=k==='aa56'?await pdfAA56(s):k==='aa710'?await pdfAA710(s):await pdf69(s);
